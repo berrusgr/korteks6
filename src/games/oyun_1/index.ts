@@ -961,10 +961,10 @@ const oyun1: GameModule = {
               </g>
             </svg>
 
-            <svg class="yansima-cloud-bg" viewBox="0 0 260 200" preserveAspectRatio="none" aria-hidden="true">
+            <svg class="yansima-cloud-bg" viewBox="0 0 280 220" preserveAspectRatio="none" aria-hidden="true">
               <path
                 class="yansima-cloud-shape"
-                d="M 48 164 C 22 162, 6 142, 12 118 C 2 96, 12 68, 36 58 C 40 28, 70 10, 102 20 C 122 4, 158 6, 178 24 C 208 18, 236 38, 236 68 C 258 84, 260 118, 242 140 C 238 166, 212 184, 184 180 C 164 194, 130 194, 108 182 C 84 190, 56 184, 48 164 Z"
+                d="M 46 190 C 18 190, 6 168, 12 140 C 0 116, 4 78, 26 58 C 28 28, 56 10, 90 18 C 114 2, 162 2, 188 18 C 224 10, 254 28, 256 60 C 276 80, 280 118, 266 144 C 272 172, 256 196, 224 196 C 204 214, 164 216, 140 206 C 112 216, 72 214, 46 190 Z"
               />
             </svg>
 
@@ -996,7 +996,8 @@ const oyun1: GameModule = {
                   ? `
                     <div class="yansima-bubble-actions">
                       <button type="button" class="yansima-mini-btn yansima-mini-btn-retry" data-action="reset-level">
-                        🔄 Tekrar Dene
+                        <svg class="ys-btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+                        <span>Tekrar Dene</span>
                       </button>
                     </div>
                   `
