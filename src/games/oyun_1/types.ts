@@ -16,8 +16,7 @@ export type CellKind =
   | 'block'
   | 'crystal'
   | 'splitter'
-  | 'filter'
-  | 'star';
+  | 'filter';
 
 export interface CellState {
   kind: CellKind;
@@ -52,13 +51,18 @@ export interface BeamSegment {
   color: BeamColor;
 }
 
+export interface BeamImpact {
+  r: number;
+  c: number;
+  color: BeamColor;
+}
+
 export interface TraceResult {
   segments: BeamSegment[];
+  impacts: BeamImpact[];
   crystalColors: Map<string, number>;
   litCrystals: Set<string>;
   totalCrystals: number;
-  collectedStars: Set<string>;
-  totalStars: number;
   solved: boolean;
 }
 

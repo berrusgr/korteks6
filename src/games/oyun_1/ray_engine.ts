@@ -1,5 +1,6 @@
 import type {
   BeamColor,
+  BeamImpact,
   BeamSegment,
   CellState,
   Dir,
@@ -77,13 +78,12 @@ interface RayJob {
 export function traceBeams(grid: CellState[][]): TraceResult {
   const size = grid.length;
   const segments: BeamSegment[] = [];
+  const impacts: BeamImpact[] = [];
   const crystalColors = new Map<string, number>();
-  const collectedStars = new Set<string>();
   const visited = new Set<string>();
   const queue: RayJob[] = [];
 
   let totalCrystals = 0;
-  let totalStars = 0;
 
   for (let r = 0; r < size; r++) {
     for (let c = 0; c < size; c++) {
@@ -97,8 +97,6 @@ export function traceBeams(grid: CellState[][]): TraceResult {
         });
       } else if (cell.kind === 'crystal') {
         totalCrystals += 1;
-      } else if (cell.kind === 'star') {
-        totalStars += 1;
       }
     }
   }
@@ -116,12 +114,15 @@ export function traceBeams(grid: CellState[][]): TraceResult {
     const { dr, dc } = DIR_DELTA[job.dir];
     const nr = job.r + dr;
     const nc = job.c + dc;
+    const startOffset = grid[job.r][job.c].kind === 'source' ? 0.28 : 0;
+    const r1 = job.r + dr * startOffset;
+    const c1 = job.c + dc * startOffset;
 
     // Izgara sinirina ulasildiysa kenara kadar ciz ve dur
     if (nr < 0 || nr >= size || nc < 0 || nc >= size) {
       segments.push({
-        r1: job.r,
-        c1: job.c,
+        r1,
+        c1,
         r2: job.r + dr * 0.5,
         c2: job.c + dc * 0.5,
         color: job.color
@@ -133,11 +134,18 @@ export function traceBeams(grid: CellState[][]): TraceResult {
 
     // Tas blok isigi kenarinda durdurur
     if (target.kind === 'block') {
+      const hitR = job.r + dr * 0.5;
+      const hitC = job.c + dc * 0.5;
       segments.push({
-        r1: job.r,
-        c1: job.c,
-        r2: job.r + dr * 0.5,
-        c2: job.c + dc * 0.5,
+        r1,
+        c1,
+        r2: hitR,
+        c2: hitC,
+        color: job.color
+      });
+      impacts.push({
+        r: hitR,
+        c: hitC,
         color: job.color
       });
       continue;
@@ -145,8 +153,8 @@ export function traceBeams(grid: CellState[][]): TraceResult {
 
     // Bir sonraki hucrenin merkezine kadar ciz
     segments.push({
-      r1: job.r,
-      c1: job.c,
+      r1,
+      c1,
       r2: nr,
       c2: nc,
       color: job.color
@@ -154,11 +162,6 @@ export function traceBeams(grid: CellState[][]): TraceResult {
 
     switch (target.kind) {
       case 'empty':
-        queue.push({ r: nr, c: nc, dir: job.dir, color: job.color });
-        break;
-
-      case 'star':
-        collectedStars.add(cellKey(nr, nc));
         queue.push({ r: nr, c: nc, dir: job.dir, color: job.color });
         break;
 
@@ -215,11 +218,10 @@ export function traceBeams(grid: CellState[][]): TraceResult {
 
   return {
     segments,
+    impacts,
     crystalColors,
     litCrystals,
     totalCrystals,
-    collectedStars,
-    totalStars,
     solved: totalCrystals > 0 && litCrystals.size === totalCrystals
   };
 }

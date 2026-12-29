@@ -46,30 +46,47 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
     <main class="shell-stage" data-stage></main>
 
     <footer class="shell-dock" aria-label="Oyun kontrolleri">
-      <button type="button" class="dock-btn dock-btn-home" data-action="home">
-        <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
-        <span>Ana Menü</span>
-      </button>
+      <div class="shell-dock-pill">
+        <button type="button" class="dock-btn dock-btn-home" data-action="home">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+          <span>Ana Menü</span>
+        </button>
 
-      <button type="button" class="dock-btn" data-action="restart">
-        <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-        <span>Yeniden Başlat</span>
-      </button>
+        <span class="dock-divider" aria-hidden="true"></span>
 
-      <button type="button" class="dock-btn" data-action="help">
-        <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
-        <span>Yönerge</span>
-      </button>
+        <button type="button" class="dock-btn" data-action="intro" title="Zorluk seçimine dön" aria-label="Zorluk seçimine dön">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><circle cx="9" cy="7" r="2.2" fill="#FFFFFF"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.2" fill="#FFFFFF"/><line x1="4" y1="17" x2="20" y2="17"/><circle cx="11" cy="17" r="2.2" fill="#FFFFFF"/></svg>
+          <span>Zorluk</span>
+        </button>
 
-      <button type="button" class="dock-btn" data-action="sound" aria-pressed="${audio.isMuted()}">
-        ${renderSoundSvg(audio.isMuted())}
-        <span data-sound-label>${audio.isMuted() ? 'Ses Kapalı' : 'Ses'}</span>
-      </button>
+        <span class="dock-divider" aria-hidden="true"></span>
 
-      <button type="button" class="dock-btn" data-action="fullscreen">
-        <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
-        <span>Tam Ekran</span>
-      </button>
+        <button type="button" class="dock-btn" data-action="restart">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+          <span>Yeniden Başlat</span>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button type="button" class="dock-btn" data-action="help">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span>Yönerge</span>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button type="button" class="dock-btn" data-action="sound" aria-pressed="${audio.isMuted()}">
+          ${renderSoundSvg(audio.isMuted())}
+          <span data-sound-label>${audio.isMuted() ? 'Ses Kapalı' : 'Ses'}</span>
+        </button>
+
+        <span class="dock-divider" aria-hidden="true"></span>
+
+        <button type="button" class="dock-btn" data-action="fullscreen">
+          <svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+          <span>Tam Ekran</span>
+        </button>
+      </div>
     </footer>
 
     <div class="modal-backdrop" data-help-modal hidden>
@@ -88,6 +105,18 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
 
   const stageEl = shell.querySelector<HTMLElement>('[data-stage]')!;
   const helpModalEl = shell.querySelector<HTMLElement>('[data-help-modal]')!;
+  const introDockBtn = shell.querySelector<HTMLButtonElement>('[data-action="intro"]');
+
+  const syncDockPhase = (): void => {
+    if (!introDockBtn) return;
+    const isIntro = phase === 'intro';
+    introDockBtn.classList.toggle('is-current', isIntro);
+    if (isIntro) {
+      introDockBtn.setAttribute('aria-current', 'page');
+    } else {
+      introDockBtn.removeAttribute('aria-current');
+    }
+  };
 
   const safeUnmountModule = (): void => {
     if (isMounted) {
@@ -99,6 +128,7 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
   const renderIntro = (): void => {
     safeUnmountModule();
     phase = 'intro';
+    syncDockPhase();
 
     const difficultyMarkup = game.supportsDifficulty
       ? `
@@ -158,6 +188,7 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
   const startPlaying = (): void => {
     safeUnmountModule();
     phase = 'playing';
+    syncDockPhase();
     stageEl.innerHTML = '';
 
     module.mount(stageEl, {
@@ -182,6 +213,7 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
   const renderResult = (result: GameResult): void => {
     safeUnmountModule();
     phase = 'result';
+    syncDockPhase();
 
     stageEl.innerHTML = `
       <div class="result-card">
@@ -274,6 +306,12 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
         audio.play('click');
         onExitToMenu();
         break;
+      case 'intro':
+        audio.play('click');
+        if (phase !== 'intro') {
+          renderIntro();
+        }
+        break;
       case 'start-game':
       case 'play-again':
         audio.play('start');
@@ -336,7 +374,7 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
 
 function renderSoundSvg(muted: boolean): string {
   if (muted) {
-    return '<svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
+    return '<svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>';
   }
-  return '<svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>';
+  return '<svg class="ctrl-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>';
 }

@@ -54,8 +54,9 @@ export function mountHomeScreen(container: HTMLElement, options: HomeScreenOptio
           <span class="game-menu-icon">${game.iconSvg}</span>
           <span class="game-menu-num">${numStr}</span>
           <span class="game-menu-title">${game.title}</span>
-          <span class="game-menu-play" aria-hidden="true">
+          <span class="game-menu-play-cta" data-inline-play aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5-11-6.5z"/></svg>
+            <span>OYNA</span>
           </span>
         </button>
       </li>
@@ -106,20 +107,13 @@ export function mountHomeScreen(container: HTMLElement, options: HomeScreenOptio
           </div>
         </section>
 
-        <!-- Sag Sutun: 6 Oyun Listesi + OYNA Butonu -->
+        <!-- Sag Sutun: 6 Oyun Listesi (Aktif satirda OYNA butonu gorunur) -->
         <aside class="home-menu-col" aria-label="Oyun seçimi">
           <nav class="game-menu-nav">
             <ul class="game-menu-list">
               ${listItemsMarkup}
             </ul>
           </nav>
-
-          <button type="button" class="play-cta-btn" data-action="play-selected">
-            <svg class="play-cta-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path d="M7 4.5v15l13-7.5-13-7.5z"/>
-            </svg>
-            <span>OYNA</span>
-          </button>
         </aside>
       </div>
     </div>
@@ -282,14 +276,19 @@ export function mountHomeScreen(container: HTMLElement, options: HomeScreenOptio
   const handlePointerOver = (event: PointerEvent): void => {
     if (isLaunching || event.pointerType === 'touch') return;
     const target = event.target as HTMLElement | null;
-    const el = target?.closest<HTMLElement>('[data-game-id], [data-action="play-selected"]');
-    if (!el) return;
-
-    if (el.dataset.action === 'play-selected') {
-      updateMascotSprite(activeGameId, '05_mutlu', true);
-      scheduleIdleMoods();
-      return;
+    const inlinePlay = target?.closest<HTMLElement>('[data-inline-play]');
+    if (inlinePlay) {
+      const parentBtn = inlinePlay.closest<HTMLElement>('[data-game-id]');
+      const id = Number(parentBtn?.dataset.gameId) as GameId;
+      if (id === activeGameId) {
+        updateMascotSprite(activeGameId, '05_mutlu', true);
+        scheduleIdleMoods();
+        return;
+      }
     }
+
+    const el = target?.closest<HTMLElement>('[data-game-id]');
+    if (!el) return;
 
     const id = Number(el.dataset.gameId) as GameId;
     if (id >= 1 && id <= 6) {

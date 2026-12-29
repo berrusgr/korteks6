@@ -5,10 +5,10 @@ export const OYUNLAR: readonly GameDefinition[] = [
     id: 1,
     slug: 'oyun_1',
     title: 'YANSIMA',
-    shortDescription: 'Işığa yön ver, aynaları çevir ve kristalleri aydınlat.',
+    shortDescription: 'Işığa yön ver, aynaları çevir ve elmasları aydınlat.',
     rules: [
       'Aynalara ve ışık bölücülere dokunarak yönlerini 90° çevir.',
-      'Işını engellerden geçirip tüm hedef kristalleri kendi renginde aydınlat.',
+      'Işını engellerden geçirip tüm hedef elmasları kendi renginde aydınlat.',
       'En az hamleyle çözerek 3 yıldız kazan; dilersen ∞ Rastgele ile sonsuz bölüm üret!'
     ],
     color: '#5EE08A',
