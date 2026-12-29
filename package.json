@@ -1,0 +1,17 @@
+{
+  "name": "korteks6",
+  "private": true,
+  "version": "0.1.0",
+  "description": "KORTEKS6 - EBA Uyumlu Egitsel Web Oyunlari",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0"
+  }
+}

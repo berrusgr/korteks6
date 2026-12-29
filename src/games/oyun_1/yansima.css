@@ -1,0 +1,619 @@
+.yansima-root {
+  width: 100%;
+  max-width: 790px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(190px, 235px) minmax(300px, 520px);
+  gap: clamp(18px, 2.8vw, 32px);
+  align-items: center;
+  justify-content: center;
+}
+
+/* Orta Sutun: Ekrana Ortali Oyun */
+.yansima-center-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+/* Sol Sutun: Sol Alt Kosede Iri Bukalemun (Sahnenin uzerine gelmez) */
+.yansima-left-col {
+  align-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+.yansima-speech-bubble {
+  position: relative;
+  width: 100%;
+  min-height: 68px;
+  background: #FFFFFF;
+  border: 2.5px solid #0F172A;
+  border-radius: 18px;
+  padding: 12px 14px;
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.4;
+  text-align: left;
+  box-shadow: 0 4px 0 #0F172A;
+}
+
+.yansima-speech-bubble.is-win {
+  background: #ECFDF5;
+}
+
+.yansima-speech-bubble.is-win::after {
+  background: #ECFDF5;
+}
+
+.yansima-speech-bubble.is-fail {
+  background: #FFF0EE;
+}
+
+.yansima-speech-bubble.is-fail::after {
+  background: #FFF0EE;
+}
+
+.yansima-mini-btn-retry {
+  background: #F96352;
+  color: #FFFFFF;
+}
+
+.yansima-mini-btn-retry:hover {
+  background: #E5503F;
+}
+
+.yansima-stat-box.is-limit {
+  background: #FFF0EE;
+  border-color: #D84333;
+}
+
+.yansima-stat-box.is-limit .yansima-stat-val {
+  color: #D84333;
+}
+
+.yansima-board-card.is-locked .ys-cell-group.is-interactive {
+  cursor: not-allowed;
+}
+
+.yansima-bubble-text.is-typing::after {
+  content: '▍';
+  margin-left: 2px;
+  color: #1E8E49;
+  animation: ysCursorBlink 0.6s steps(2, start) infinite;
+}
+
+.yansima-bubble-stars {
+  margin-top: 8px;
+  font-size: 1.35rem;
+  letter-spacing: 3px;
+  text-align: center;
+}
+
+.yansima-bubble-actions {
+  margin-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.yansima-bubble-actions .yansima-mini-btn {
+  width: 100%;
+}
+
+@keyframes ysCursorBlink {
+  to {
+    opacity: 0;
+  }
+}
+
+.yansima-speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  background: #FFFFFF;
+  border-right: 2.5px solid #0F172A;
+  border-bottom: 2.5px solid #0F172A;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.yansima-big-mascot {
+  width: clamp(150px, 16vw, 215px);
+  height: auto;
+  object-fit: contain;
+  display: block;
+  user-select: none;
+  transform-origin: 50% 94%;
+  animation: chamBreatheCalm 3.2s ease-in-out infinite;
+}
+
+.yansima-big-mascot[data-emotion='04_heyecanlanan'] {
+  transform: scale(1.18);
+  animation: chamBreatheLively 2.1s ease-in-out infinite;
+}
+
+.yansima-big-mascot[data-emotion='08_bayilmis'] {
+  transform: translateY(10%) scale(1.28);
+  animation: none;
+}
+
+/* Sag Sutun: Bolum Bilgi Karti */
+.yansima-right-col {
+  align-self: start;
+  padding-top: 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Oyun Ustu: Hamle & Kristal */
+.yansima-top-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+/* Oyun Alti: 1-4 Bolumler + Sifirla + Rastgele */
+.yansima-bottom-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: #FFFFFF;
+  border: 3px solid #0F172A;
+  border-radius: 20px;
+  padding: 10px 14px;
+  box-shadow: 0 5px 0 #0F172A;
+}
+
+/* Sol: Modern KORTEKS6 Optik Tahta Cercevesi */
+.yansima-board-card {
+  position: relative;
+  background: linear-gradient(145deg, #5EE08A 0%, #34C769 100%);
+  border: 4px solid #0F172A;
+  border-radius: 28px;
+  padding: clamp(14px, 2.2vw, 22px);
+  box-shadow: 0 8px 0 #0F172A;
+}
+
+.yansima-board-card.is-dark-mode {
+  background: linear-gradient(145deg, #334155 0%, #1E293B 100%);
+}
+
+/* 4 Kose Perçini (KORTEKS6 stilinde modern cizim) */
+.ys-bolt {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #FCD31D;
+  border: 2.5px solid #0F172A;
+  z-index: 3;
+  box-shadow: inset -2px -2px 0 rgba(15, 23, 42, 0.2);
+}
+
+.ys-bolt::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: #0F172A;
+  transform: translateY(-50%) rotate(-35deg);
+}
+
+.ys-bolt-tl {
+  top: 8px;
+  left: 8px;
+}
+
+.ys-bolt-tr {
+  top: 8px;
+  right: 8px;
+}
+
+.ys-bolt-bl {
+  bottom: 8px;
+  left: 8px;
+}
+
+.ys-bolt-br {
+  bottom: 8px;
+  right: 8px;
+}
+
+.yansima-board-inner {
+  background: #173A4A;
+  border: 3.5px solid #0F172A;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: inset 0 4px 14px rgba(15, 23, 42, 0.45);
+}
+
+.yansima-board-card.is-dark-mode .yansima-board-inner {
+  background: #0B1926;
+}
+
+.yansima-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.ys-cell-bg {
+  fill: #1D4759;
+  stroke: #112D3A;
+  stroke-width: 2.5;
+  transition: fill 0.15s ease;
+}
+
+.ys-cell-bg.is-alt {
+  fill: #1A4253;
+}
+
+.yansima-board-card.is-dark-mode .ys-cell-bg {
+  fill: #0F2233;
+  stroke: #091521;
+}
+
+.yansima-board-card.is-dark-mode .ys-cell-bg.is-alt {
+  fill: #0D1E2D;
+}
+
+.ys-cell-group.is-interactive {
+  cursor: pointer;
+}
+
+.ys-cell-group.is-interactive:hover .ys-cell-bg {
+  fill: #255A70;
+}
+
+.yansima-board-card.is-dark-mode .ys-cell-group.is-interactive:hover .ys-cell-bg {
+  fill: #1A364E;
+}
+
+.ys-beam-flow {
+  stroke-dasharray: 14 12;
+  animation: ysBeamFlow 0.75s linear infinite;
+}
+
+@keyframes ysBeamFlow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.ys-crystal-lit {
+  animation: ysCrystalPulse 1.4s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ysCrystalPulse {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(1.07);
+  }
+}
+
+.ys-star-lit {
+  animation: ysStarPop 0.9s ease-in-out infinite alternate;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes ysStarPop {
+  from {
+    transform: scale(1) rotate(-4deg);
+  }
+
+  to {
+    transform: scale(1.12) rotate(6deg);
+  }
+}
+
+/* Bolum Tamamlandi Seridi */
+.yansima-win-banner {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 18px;
+  background: #FFFFFF;
+  border: 3.5px solid #0F172A;
+  border-radius: 20px;
+  padding: 14px 18px;
+  box-shadow: 0 6px 0 #0F172A;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  animation: ysBannerUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 10;
+}
+
+@keyframes ysBannerUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.yansima-win-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.yansima-win-title {
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.yansima-win-stars {
+  font-size: 1.35rem;
+  letter-spacing: 2px;
+}
+
+.yansima-win-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Sag: Bilgi, Bukalemun ve Kontroller */
+.yansima-side {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.yansima-panel {
+  background: #FFFFFF;
+  border: 3px solid #0F172A;
+  border-radius: 22px;
+  padding: 16px;
+  box-shadow: 0 5px 0 #0F172A;
+}
+
+.yansima-level-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.yansima-level-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #B9FBC8;
+  border: 2px solid #0F172A;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.yansima-level-pill.is-dark {
+  background: #0F172A;
+  color: #FCD31D;
+}
+
+.yansima-level-name {
+  margin: 0 0 8px;
+  font-size: 1.28rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.yansima-hint {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.45;
+  color: #475569;
+  font-weight: 600;
+}
+
+/* Istatistikler */
+.yansima-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.yansima-stat-box {
+  background: #F8FAFC;
+  border: 2.5px solid #0F172A;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  box-shadow: 0 3px 0 #0F172A;
+}
+
+.yansima-stat-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #475569;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.yansima-stat-val {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+/* Bukalemun Tepki Karti */
+.yansima-mascot-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ECFDF5;
+  border: 3px solid #0F172A;
+  border-radius: 20px;
+  padding: 10px 14px;
+  box-shadow: 0 5px 0 #0F172A;
+}
+
+.yansima-mascot-img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+  flex-shrink: 0;
+  user-select: none;
+  transform-origin: 50% 94%;
+  animation: chamBreatheCalm 3.2s ease-in-out infinite;
+}
+
+.yansima-mascot-bubble {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.35;
+}
+
+/* Karanlik Mod Gonder Butonu & Bolum Kontrolleri */
+.yansima-dark-btn {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 16px;
+  border: 3px solid #0F172A;
+  background: #FCD31D;
+  color: #0F172A;
+  font-size: 1.1rem;
+  font-weight: 900;
+  box-shadow: 0 5px 0 #0F172A;
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.yansima-dark-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #0F172A;
+}
+
+.yansima-dark-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 #0F172A;
+}
+
+.yansima-controls-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yansima-mini-btn {
+  min-height: 42px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  border: 2.5px solid #0F172A;
+  background: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.9rem;
+  font-weight: 800;
+  box-shadow: 0 3px 0 #0F172A;
+  transition: transform 0.1s ease, background-color 0.15s ease;
+}
+
+.yansima-mini-btn:hover {
+  background: #F1F5F9;
+}
+
+.yansima-mini-btn:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0F172A;
+}
+
+.yansima-mini-btn-accent {
+  background: #5EE08A;
+}
+
+.yansima-mini-btn-accent:hover {
+  background: #4AD379;
+}
+
+.yansima-level-dots {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.yansima-dot-btn {
+  min-width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2px solid #0F172A;
+  background: #F8FAFC;
+  color: #0F172A;
+  font-weight: 900;
+  font-size: 0.9rem;
+}
+
+.yansima-dot-btn.is-current {
+  background: #5EE08A;
+}
+
+.yansima-dot-btn.is-done {
+  background: #FCD31D;
+}
+
+@media (max-width: 820px) {
+  .yansima-root {
+    grid-template-columns: 1fr;
+    max-width: 540px;
+  }
+
+  .yansima-center-col {
+    order: 1;
+  }
+
+  .yansima-left-col {
+    order: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .yansima-speech-bubble::after {
+    display: none;
+  }
+
+  .yansima-big-mascot {
+    width: 120px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .ys-beam-flow,
+  .ys-crystal-lit,
+  .ys-star-lit,
+  .yansima-big-mascot {
+    animation: none !important;
+  }
+}
