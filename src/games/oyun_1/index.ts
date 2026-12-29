@@ -1009,6 +1009,10 @@ const oyun1: GameModule = {
             class="yansima-big-mascot"
             data-emotion="${mascotEmotion}"
             src="${getMascotSrc(1, mascotEmotion)}"
+            width="512"
+            height="512"
+            decoding="sync"
+            loading="eager"
             alt="YANSIMA bukalemun maskotu"
             draggable="false"
           />

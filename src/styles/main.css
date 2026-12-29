@@ -1127,6 +1127,7 @@ button:focus-visible,
 
   .shell-stage {
     overflow: visible;
+    padding: 6px 10px 4px;
   }
 
   .home-grid {

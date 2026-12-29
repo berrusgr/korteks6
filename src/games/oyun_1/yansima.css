@@ -622,6 +622,8 @@
   .yansima-root:has(.yansima-dark-btn) {
     grid-template-columns: 1fr;
     max-width: 540px;
+    max-height: none;
+    gap: 10px;
   }
 
   .yansima-center-col {
@@ -632,41 +634,58 @@
     order: 2;
     width: 100%;
     flex-direction: row;
-    align-items: flex-end;
-    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
     gap: 10px;
-    padding-bottom: 8px;
+    padding: 4px 2px 6px;
+  }
+
+  .yansima-big-mascot {
+    order: 1;
+    width: 108px;
+    height: 108px;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
   }
 
   .yansima-speech-bubble {
+    order: 2;
     flex: 1;
+    min-width: 0;
     width: auto;
-    min-height: 108px;
-    padding: 26px 26px 24px;
-    margin: 14px 0 6px;
+    min-height: 100px;
+    padding: 22px 20px 20px;
+    margin: 12px 0 6px;
   }
 
   .yansima-speech-bubble.is-win {
-    min-height: 204px;
-    padding: 32px 28px 30px;
+    min-height: 196px;
+    padding: 30px 24px 28px;
   }
 
   .yansima-speech-bubble.is-fail {
-    min-height: 176px;
-    padding: 30px 28px 28px;
+    min-height: 168px;
+    padding: 28px 24px 26px;
   }
 
   .yansima-bubble-text {
     font-size: 0.88rem;
   }
 
-  .yansima-cloud-tail {
-    display: none;
+  .yansima-cloud-bulb {
+    width: 34px;
+    height: 38px;
+    top: -18px;
+    left: 16px;
   }
 
-  .yansima-big-mascot {
-    width: 108px;
-    flex-shrink: 0;
+  .yansima-cloud-tail {
+    display: block;
+    bottom: 26px;
+    left: -10px;
+    width: 24px;
+    height: 20px;
+    transform: rotate(62deg);
   }
 
   .yansima-board-card {

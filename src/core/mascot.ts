@@ -23,7 +23,7 @@ export const GAME_MASCOT_COLOR: Record<GameId, MascotColor> = {
 
 export function getMascotSrc(gameId: GameId, emotion: MascotEmotion): string {
   const color = GAME_MASCOT_COLOR[gameId];
-  return `./assets/${color}/bukalemun_${color}_${emotion}.png`;
+  return `./assets/${color}/bukalemun_${color}_${emotion}.webp`;
 }
 
 const preloadedUrls = new Set<string>();

@@ -26,7 +26,12 @@ export function renderBrainSvg(games: readonly GameDefinition[], activeGameId: G
       <img
         class="brain-slice-img ${isActive ? 'is-active' : ''}"
         data-brain-slice="${slice.id}"
-        src="./assets/beyin.png"
+        src="./assets/beyin.webp"
+        width="768"
+        height="768"
+        decoding="sync"
+        loading="eager"
+        fetchpriority="high"
         alt=""
         draggable="false"
         style="clip-path: ${slice.clipInset}; transform-origin: 50% ${slice.originY};"
