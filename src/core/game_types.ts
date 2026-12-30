@@ -32,6 +32,10 @@ export interface GameContext {
   finishGame: (result: GameResult) => void;
   restartGame: () => void;
   exitToMenu: () => void;
+  /** Optional hook so games can provide context-sensitive rules for the shared Yönerge modal */
+  setHelpRules?: (rules: string[]) => void;
+  /** Optional hook so games can pause/resume timers while the shared Yönerge modal is open */
+  onHelpToggle?: (cb: (open: boolean) => void) => () => void;
 }
 
 export interface GameModule {

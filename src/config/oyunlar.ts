@@ -92,10 +92,11 @@ export const OYUNLAR: readonly GameDefinition[] = [
     id: 5,
     slug: 'oyun_5',
     title: 'KÜP',
-    shortDescription: 'Üç boyutlu düşünme ve uzamsal algını sına.',
+    shortDescription: 'Üç boyutlu dönen labirentte yönünü bul ve mühürleri topla.',
     rules: [
-      'KÜP için ayrılmış bağımsız oyun modülüdür.',
-      'Oyun kuralları ve seviyeleri yakında eklenecektir.'
+      'Kolay, Orta veya Zor seviyeyi seçerek 3D dönen labirente başla.',
+      'Yön tuşları, WASD veya krem taşlara dokunarak yürü; geçitte okla küpü döndür.',
+      'Mühürleri göreve göre topla, küpü incele ve zihinsel döndürme sorularını yanıtla.'
     ],
     color: '#5A9BF5',
     colorDark: '#235EC2',

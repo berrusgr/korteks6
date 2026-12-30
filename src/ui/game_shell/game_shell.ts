@@ -26,6 +26,8 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
   let isMounted = false;
   let helpOpen = false;
   let helpTypingTimer: number | null = null;
+  let dynamicHelpRules: string[] | null = null;
+  const helpToggleListeners = new Set<(open: boolean) => void>();
 
   const shell = document.createElement('div');
   shell.className = 'game-shell';
@@ -123,6 +125,8 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
       module.unmount();
       isMounted = false;
     }
+    dynamicHelpRules = null;
+    helpToggleListeners.clear();
   };
 
   const renderIntro = (): void => {
@@ -205,6 +209,15 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
       exitToMenu: () => {
         audio.play('click');
         onExitToMenu();
+      },
+      setHelpRules: (rules: string[]) => {
+        dynamicHelpRules = rules;
+      },
+      onHelpToggle: (cb: (open: boolean) => void) => {
+        helpToggleListeners.add(cb);
+        return () => {
+          helpToggleListeners.delete(cb);
+        };
       }
     });
     isMounted = true;
@@ -246,13 +259,15 @@ export function mountGameShell(container: HTMLElement, options: GameShellOptions
     helpOpen = open;
     helpModalEl.hidden = !open;
     stopHelpTyping();
+    helpToggleListeners.forEach((cb) => cb(open));
 
     if (!open) return;
 
     const bubbleEl = helpModalEl.querySelector<HTMLElement>('[data-help-bubble]');
     if (!bubbleEl) return;
 
-    const fullText = game.rules.join('\n\n');
+    const rules = dynamicHelpRules ?? game.rules;
+    const fullText = rules.join('\n\n');
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reducedMotion) {
       bubbleEl.textContent = fullText;

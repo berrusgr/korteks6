@@ -2,6 +2,11 @@ import { defineConfig } from 'vite';
 
 export default defineConfig({
   base: './',
+  server: {
+    watch: {
+      ignored: ['**/references/**', '**/KUP-Faz-1.txt']
+    }
+  },
   build: {
     target: 'es2018',
     outDir: 'dist',
